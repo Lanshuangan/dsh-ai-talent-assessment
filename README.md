@@ -4,6 +4,10 @@
 
 插件开源地址：<https://github.com/Lanshuangan/dsh-ai-talent-assessment>
 
+![示例报告（模拟数据）](assets/report-sample.png)
+
+上图为脚本生成的示例报告，使用模拟数据，仅用于展示版式与页脚效果。
+
 ## 功能
 
 - 读取当前工具中本人可见的 2026 年记录：Codex、DeepSeek Harness、WorkBuddy 或 Claude Code；按消息实际发生时间判断。
@@ -59,6 +63,8 @@ dsh plugin --profile web add https://github.com/Lanshuangan/dsh-ai-talent-assess
 - `skill/`：技能说明、判级参考、运行说明与取样/绘图/校验脚本。
 - `locale/`：中英文插件展示元数据。
 - `icon.svg`：插件图标。
+- `assets/`：插件市场图标与模拟数据报告示例。
+- `screenshots.json`：插件市场示例图声明。
 - `test/`：技能注册、清单与报告页脚的自动化测试。
 
 ## 开发与测试

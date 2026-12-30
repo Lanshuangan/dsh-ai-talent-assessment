@@ -56,6 +56,9 @@ test('is an installable DSH bundle with localized display metadata', async () =>
     'icon.svg',
     'locale/zh.json',
     'locale/en.json',
+    'assets/icon-180.png',
+    'assets/report-sample.png',
+    'screenshots.json',
     'README.md',
     'LICENSE',
   ]) {
@@ -73,6 +76,11 @@ test('is an installable DSH bundle with localized display metadata', async () =>
   assert.match(zh.meta.description, /2026/);
   assert.match(zh.meta.description, /L1–L4/);
   assert.match(en.meta.description, /AI 能力自测/);
+
+  const screenshots = JSON.parse(await readFile(path.join(root, 'screenshots.json'), 'utf8'));
+  assert.deepEqual(screenshots, ['assets/report-sample.png']);
+  assert.ok(pkg.files.includes('assets'));
+  assert.ok(pkg.files.includes('screenshots.json'));
 });
 
 test('keeps the requested installation line and open-source address in the footer', () => {
