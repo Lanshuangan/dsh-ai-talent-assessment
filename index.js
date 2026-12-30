@@ -46,5 +46,7 @@ export const name = 'ai-talent-assessment';
 export const inject = ['skills'];
 
 export function apply(ctx) {
-  ctx.skills.registerProvider(() => provider);
+  // Return the registration's disposer so unloading the bundle removes the
+  // provider instead of leaving a stale skill behind in the live registry.
+  return ctx.skills.registerProvider(() => provider);
 }

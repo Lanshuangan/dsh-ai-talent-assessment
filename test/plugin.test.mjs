@@ -15,18 +15,23 @@ const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
 
 test('registers the bundled ai-talent-assessment skill provider', async () => {
   let factory;
+  let disposed = false;
+  const dispose = () => { disposed = true; };
   const ctx = {
     skills: {
       registerProvider(fn) {
         factory = fn;
-        return () => {};
+        return dispose;
       },
     },
   };
-  plugin.apply(ctx);
+  const cleanup = plugin.apply(ctx);
   assert.equal(plugin.name, 'ai-talent-assessment');
   assert.deepEqual(plugin.inject, ['skills']);
   assert.equal(typeof factory, 'function');
+  assert.equal(cleanup, dispose);
+  cleanup();
+  assert.equal(disposed, true);
 
   const provider = factory();
   assert.equal(provider.name, 'ai-talent-assessment');
@@ -47,6 +52,7 @@ test('registers the bundled ai-talent-assessment skill provider', async () => {
 
 test('is an installable DSH bundle with localized display metadata', async () => {
   assert.equal(pkg.name, 'dsh-ai-talent-assessment');
+  assert.equal(pkg.version, '1.0.1');
   assert.equal(pkg.dsh.bundle.patch, './cordis.patch.yml');
   assert.equal(pkg.engines.dsh, '^0.4.0-rc.1');
   assert.equal(pkg.repository.url, `git+${REPO_URL}.git`);
@@ -76,6 +82,9 @@ test('is an installable DSH bundle with localized display metadata', async () =>
   assert.match(zh.meta.description, /2026/);
   assert.match(zh.meta.description, /L1–L4/);
   assert.match(en.meta.description, /AI 能力自测/);
+
+  const patch = await readFile(path.join(root, 'cordis.patch.yml'), 'utf8');
+  assert.match(patch, /- id: ai-talent-assessment-2026\r?\n\s+name: dsh-ai-talent-assessment/);
 
   const screenshots = JSON.parse(await readFile(path.join(root, 'screenshots.json'), 'utf8'));
   assert.deepEqual(screenshots, ['assets/report-sample.png']);

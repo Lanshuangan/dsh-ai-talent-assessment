@@ -1,6 +1,6 @@
 {
   "name": "dsh-ai-talent-assessment",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "DSH skill plugin: analyze your own visible 2026 work sessions, rate L1-L4 AI practice, and render one verifiable Chinese PNG report. Sampling stays local; redacted excerpts go to the current chat model.",
   "license": "MIT",
   "author": "Lanshuangan",

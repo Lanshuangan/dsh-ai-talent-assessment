@@ -24,13 +24,13 @@
 **通过 GitHub Release 预构建包安装**：打开 DSH 的 **插件 → 添加插件**，粘贴：
 
 ```text
-https://github.com/Lanshuangan/dsh-ai-talent-assessment/releases/download/v1.0.0/dsh-ai-talent-assessment-1.0.0.tgz
+https://github.com/Lanshuangan/dsh-ai-talent-assessment/releases/download/v1.0.1/dsh-ai-talent-assessment-1.0.1.tgz
 ```
 
 或在已配置的 `dsh web` 环境中执行：
 
 ```sh
-dsh plugin --profile web add https://github.com/Lanshuangan/dsh-ai-talent-assessment/releases/download/v1.0.0/dsh-ai-talent-assessment-1.0.0.tgz
+dsh plugin --profile web add https://github.com/Lanshuangan/dsh-ai-talent-assessment/releases/download/v1.0.1/dsh-ai-talent-assessment-1.0.1.tgz
 ```
 
 **从源码安装**：在 **插件 → 添加插件** 中选择本仓库目录，或执行 `dsh plugin add github:Lanshuangan/dsh-ai-talent-assessment`。
