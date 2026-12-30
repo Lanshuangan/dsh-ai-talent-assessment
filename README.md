@@ -1,6 +1,6 @@
 # AI 使用能力评估（DSH 插件）
 
-把《我的AI使用能力评估报告》Skill 封装为 DeepSeek Harness 技能插件。安装后无需填写表格或自报等级：在对话中说出「AI 能力自测」，助手会分析当前工具中本人可见的 2026 年工作记录，按 L1 至 L4 四层能力统计实践，并生成一张中文竖版 PNG 报告。
+年底了，公司又让你做年终总结PPT了？但是AI时代的人才能力评估方式早就该改变了。你的工作伙伴DeepSeek Harness、Codex、WorkBuddy等Harness是最了解你的，在你的Harness上运行这个Skill，分析你的AI使用能力，跟你老板提加薪去吧。
 
 插件开源地址：<https://github.com/Lanshuangan/dsh-ai-talent-assessment>
 
@@ -10,7 +10,7 @@
 
 ## 功能
 
-- 读取当前工具中本人可见的 2026 年记录：Codex、DeepSeek Harness、WorkBuddy 或 Claude Code；按消息实际发生时间判断。
+- 读取当前工具中本人可见的 2026 年记录：Codex、DeepSeek Harness、WorkBuddy ；按消息实际发生时间判断。
 - 区分单次完整交付、多步协作、流程重构与团队级系统建设，按 L1–L4 生成能力等级与年度关键词。
 - 生成一张包含四层能力分布、能力成长轨迹、能力表现评价、2027 寄语及等级判定依据的中文 PNG。
 - 报告带编号、水印和内嵌完整性标记，可校验原图；只交付 PNG 原图，不提供可编辑文字版。
