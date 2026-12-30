@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+*.log
+.DS_Store
+Thumbs.db
+.env
+我的AI使用能力评估报告-*.png
+示例-我的AI使用能力评估报告-*.png

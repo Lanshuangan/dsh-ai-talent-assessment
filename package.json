@@ -1,0 +1,57 @@
+{
+  "name": "dsh-ai-talent-assessment",
+  "version": "1.0.0",
+  "description": "DSH skill plugin: analyze your own visible 2026 work sessions, rate L1-L4 AI practice, and render one verifiable Chinese PNG report. Sampling stays local; redacted excerpts go to the current chat model.",
+  "license": "MIT",
+  "author": "Lanshuangan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lanshuangan/dsh-ai-talent-assessment.git"
+  },
+  "homepage": "https://github.com/Lanshuangan/dsh-ai-talent-assessment#readme",
+  "bugs": {
+    "url": "https://github.com/Lanshuangan/dsh-ai-talent-assessment/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "skill/**",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "skill",
+    "assessment",
+    "ai-talent-assessment"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

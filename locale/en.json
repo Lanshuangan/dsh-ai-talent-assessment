@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "AI usage assessment",
+    "description": "Registers the local ai-talent-assessment skill. Say “AI 能力自测” to assess your own visible 2026 work sessions in this tool, rate L1–L4 practice, and render one verifiable Chinese PNG report. Sampling runs locally without uploading records; redacted excerpts are processed by the current session model."
+  }
+}
